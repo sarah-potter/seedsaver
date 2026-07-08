@@ -136,7 +136,6 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
             commonName={commonName}
             varietyName={varietyName}
             onVarietyNameChange={setVarietyName}
-            required
             disabled={isIdentitySaved}
           />
           <div className="flex flex-col gap-1">
@@ -169,7 +168,7 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
             <SketchButton
               type="button"
               onClick={() => setIsIdentitySaved(true)}
-              disabled={!commonName.trim() || !varietyName.trim()}
+              disabled={!commonName.trim()}
             >
               Next: Add Source & Details
             </SketchButton>

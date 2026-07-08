@@ -133,6 +133,7 @@ export async function saveSeedPacketAction(formData: FormData, packetId?: string
   if (!user) redirect("/login");
 
   const d = parsed.data;
+  const varietyName = d.variety_name || "Unknown";
 
   // Find or create variety
   let varietyId: string;
@@ -140,7 +141,7 @@ export async function saveSeedPacketAction(formData: FormData, packetId?: string
     .from("varieties")
     .select("id")
     .eq("common_name", d.common_name)
-    .eq("variety_name", d.variety_name)
+    .eq("variety_name", varietyName)
     .maybeSingle();
 
   if (existingVariety) {
@@ -150,7 +151,7 @@ export async function saveSeedPacketAction(formData: FormData, packetId?: string
       .from("varieties")
       .insert({
         common_name: d.common_name,
-        variety_name: d.variety_name,
+        variety_name: varietyName,
         botanical_name: d.botanical_name || null,
         crop_type: d.crop_type || null,
       })

@@ -33,7 +33,7 @@ export const provenanceEventSchema = z.object({
 
 export const seedPacketSchema = z.object({
   common_name: z.string().min(1, "Plant name is required"),
-  variety_name: z.string().min(1, "Variety is required"),
+  variety_name: z.string().optional().or(z.literal("")),
   botanical_name: z.string().optional(),
   crop_type: z.string().optional(),
   catalog_entry_id: z.string().uuid().optional().or(z.literal("")),
