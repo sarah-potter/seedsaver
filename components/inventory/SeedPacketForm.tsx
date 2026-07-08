@@ -100,7 +100,7 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
     }
   };
 
-  const [isIdentitySaved, setIsIdentitySaved] = useState(!!packet || !!catalogEntry);
+  const [showDetails, setShowDetails] = useState(!!packet || !!catalogEntry);
 
   const handlePlantSelect = (plant: PlantSpecies) => {
     setCommonName(plant.common_name);
@@ -113,15 +113,6 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
       <WobblyCard decoration="tape">
         <div className="flex items-center justify-between">
           <h2 className="font-heading text-xl font-bold">Identity</h2>
-          {isIdentitySaved && (
-            <button
-              type="button"
-              onClick={() => setIsIdentitySaved(false)}
-              className="font-body text-sm text-[#2d5da1] underline"
-            >
-              Edit
-            </button>
-          )}
         </div>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           <PlantNameAutocomplete
@@ -130,20 +121,16 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
             onCommonNameChange={setCommonName}
             onPlantSelect={handlePlantSelect}
             required
-            disabled={isIdentitySaved}
           />
           <VarietyNameAutocomplete
             commonName={commonName}
             varietyName={varietyName}
             onVarietyNameChange={setVarietyName}
-            disabled={isIdentitySaved}
           />
           <div className="flex flex-col gap-1">
             <label className="font-body text-base text-[#2d2d2d]">Latin name</label>
             <div
-              className={`flex h-12 w-full items-center border-2 border-[#2d2d2d] px-4 font-body italic ${
-                isIdentitySaved ? "bg-white text-[#2d2d2d]" : "bg-[#e5e0d8]/30 text-[#2d2d2d]/70"
-              }`}
+              className={`flex h-12 w-full items-center border-2 border-[#2d2d2d] px-4 font-body italic bg-[#e5e0d8]/30 text-[#2d2d2d]/70`}
               style={{ borderRadius: wobblySm }}
             >
               {botanicalName || "—"}
@@ -153,9 +140,7 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
           <div className="flex flex-col gap-1">
             <label className="font-body text-base text-[#2d2d2d]">Crop type</label>
             <div
-              className={`flex h-12 w-full items-center border-2 border-[#2d2d2d] px-4 font-body capitalize ${
-                isIdentitySaved ? "bg-white text-[#2d2d2d]" : "bg-[#e5e0d8]/30 text-[#2d2d2d]/70"
-              }`}
+              className={`flex h-12 w-full items-center border-2 border-[#2d2d2d] px-4 font-body capitalize bg-[#e5e0d8]/30 text-[#2d2d2d]/70`}
               style={{ borderRadius: wobblySm }}
             >
               {cropType || "—"}
@@ -163,11 +148,11 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
             <input type="hidden" name="crop_type" value={cropType} />
           </div>
         </div>
-        {!isIdentitySaved && (
+        {!showDetails && (
           <div className="mt-6 flex justify-end">
             <SketchButton
               type="button"
-              onClick={() => setIsIdentitySaved(true)}
+              onClick={() => setShowDetails(true)}
               disabled={!commonName.trim()}
             >
               Next: Add Source & Details
@@ -176,7 +161,7 @@ export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: S
         )}
       </WobblyCard>
 
-      {isIdentitySaved && (
+      {showDetails && (
         <>
           <WobblyCard>
             <h2 className="font-heading text-xl font-bold">Source</h2>

@@ -10,7 +10,6 @@ interface VarietyNameAutocompleteProps {
   varietyName: string;
   onVarietyNameChange: (value: string) => void;
   required?: boolean;
-  disabled?: boolean;
 }
 
 export function VarietyNameAutocomplete({
@@ -18,7 +17,6 @@ export function VarietyNameAutocomplete({
   varietyName,
   onVarietyNameChange,
   required,
-  disabled,
 }: VarietyNameAutocompleteProps) {
   const [varieties, setVarieties] = useState<string[]>([]);
   const [open, setOpen] = useState(false);
@@ -38,7 +36,7 @@ export function VarietyNameAutocomplete({
     return varieties.filter((v) => v.toLowerCase().includes(q));
   }, [varieties, varietyName]);
 
-  const showSuggestions = open && filtered.length > 0 && !disabled;
+  const showSuggestions = open && filtered.length > 0;
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -64,7 +62,6 @@ export function VarietyNameAutocomplete({
           if (filtered.length > 0) setOpen(true);
         }}
         required={required}
-        disabled={disabled}
         autoComplete="off"
       />
       {showSuggestions && (
