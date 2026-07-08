@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getCatalogEntry } from "@/lib/queries";
 import { loginSchema, signupSchema, profileSchema, seedPacketSchema } from "@/lib/validations";
 
 export async function loginAction(formData: FormData) {
@@ -204,6 +205,14 @@ export async function saveSeedPacketAction(formData: FormData, packetId?: string
 
   if (!savedPacketId) redirect("/inventory/new?error=Failed+to+save+packet");
 
+  // Import catalog product image as featured photo for new packets
+  if (!packetId && d.catalog_entry_id) {
+    const catalogEntry = await getCatalogEntry(d.catalog_entry_id);
+    if (catalogEntry?.image_url) {
+      await importCatalogImage(supabase, user.id, savedPacketId, catalogEntry.image_url);
+    }
+  }
+
   // Replace provenance events
   await supabase.from("provenance_events").delete().eq("seed_packet_id", savedPacketId);
 
@@ -226,6 +235,56 @@ export async function saveSeedPacketAction(formData: FormData, packetId?: string
 
   revalidatePath("/inventory");
   redirect(`/inventory/${savedPacketId}`);
+}
+
+export async function lookupCatalogUrlAction(formData: FormData) {
+  const url = (formData.get("url") as string)?.trim();
+  if (!url) {
+    redirect("/inventory/new?error=" + encodeURIComponent("Paste a product URL to look up"));
+  }
+
+  const { getCatalogEntryByProductUrl } = await import("@/lib/queries");
+  const entry = await getCatalogEntryByProductUrl(url);
+  if (!entry) {
+    redirect(
+      "/inventory/new?error=" +
+        encodeURIComponent("Product not found in catalog yet — try browsing Growers or enter details manually")
+    );
+  }
+
+  redirect(`/inventory/new?catalog=${entry.id}`);
+}
+
+async function importCatalogImage(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  userId: string,
+  packetId: string,
+  imageUrl: string
+) {
+  try {
+    const res = await fetch(imageUrl);
+    if (!res.ok) return;
+
+    const contentType = res.headers.get("content-type") ?? "image/jpeg";
+    const ext = contentType.includes("png") ? "png" : "jpg";
+    const path = `${userId}/${packetId}/catalog.${ext}`;
+    const buffer = await res.arrayBuffer();
+
+    const { error: uploadError } = await supabase.storage
+      .from("packet-photos")
+      .upload(path, buffer, { contentType, upsert: true });
+
+    if (uploadError) return;
+
+    await supabase.from("photos").insert({
+      seed_packet_id: packetId,
+      storage_path: path,
+      caption: "From grower catalog",
+      display_order: 0,
+    });
+  } catch {
+    // Non-fatal: packet saves even if image import fails
+  }
 }
 
 export async function deleteSeedPacketAction(formData: FormData) {

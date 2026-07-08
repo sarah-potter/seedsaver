@@ -93,6 +93,8 @@ export interface Database {
           days_to_germination: number | null;
           planting_depth: string | null;
           spacing_notes: string | null;
+          product_url: string | null;
+          image_url: string | null;
           created_at: string;
         };
         Insert: {
@@ -109,6 +111,8 @@ export interface Database {
           days_to_germination?: number | null;
           planting_depth?: string | null;
           spacing_notes?: string | null;
+          product_url?: string | null;
+          image_url?: string | null;
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["catalog_entries"]["Insert"]>;

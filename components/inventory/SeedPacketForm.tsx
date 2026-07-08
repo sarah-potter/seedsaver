@@ -6,6 +6,7 @@ import { SketchButton } from "@/components/ui/SketchButton";
 import { WobblyCard } from "@/components/ui/WobblyCard";
 import { GerminationBadge } from "@/components/ui/GerminationBadge";
 import { PlantNameAutocomplete } from "@/components/inventory/PlantNameAutocomplete";
+import { GrowerCatalogSearch } from "@/components/inventory/GrowerCatalogSearch";
 import type { CatalogEntry, Variety, Grower, PlantSpecies } from "@/types/database";
 import type { PacketDetail } from "@/lib/queries";
 import { saveSeedPacketAction } from "@/lib/actions";
@@ -26,7 +27,7 @@ interface SeedPacketFormProps {
   packet?: PacketDetail | null;
 }
 
-export function SeedPacketForm({ growers, plants, catalogEntry, packet }: SeedPacketFormProps) {
+export function SeedPacketForm({ growers, plants = [], catalogEntry, packet }: SeedPacketFormProps) {
   const variety = packet?.varieties ?? catalogEntry?.varieties;
   const catalog = packet?.catalog_entries ?? catalogEntry;
 
@@ -51,6 +52,28 @@ export function SeedPacketForm({ growers, plants, catalogEntry, packet }: SeedPa
       },
     ]
   );
+
+  const [varietyName, setVarietyName] = useState(variety?.variety_name ?? "");
+  const [selectedCatalogEntry, setSelectedCatalogEntry] = useState(catalog);
+
+  const handleCatalogSelect = (entry: CatalogEntry & { varieties: Variety; growers: Grower }) => {
+    setSelectedCatalogEntry(entry);
+    setCommonName(entry.varieties.common_name);
+    setBotanicalName(entry.varieties.botanical_name ?? "");
+    setCropType(entry.varieties.crop_type ?? "");
+    setVarietyName(entry.varieties.variety_name);
+    
+    // Auto-update provenance if it's currently empty or just the default
+    if (provenance.length === 1 && !provenance[0].source_name) {
+      setProvenance([{
+        event_type: "purchased",
+        source_name: entry.growers.name,
+        grower_id: entry.growers.id,
+        event_date: "",
+        notes: "",
+      }]);
+    }
+  };
 
   const addProvenance = () => {
     setProvenance([...provenance, { event_type: "saved", source_name: "", grower_id: "", event_date: "", notes: "" }]);
@@ -93,12 +116,16 @@ export function SeedPacketForm({ growers, plants, catalogEntry, packet }: SeedPa
             onPlantSelect={handlePlantSelect}
             required
           />
-          <SketchInput
-            label="Variety"
-            name="variety_name"
-            defaultValue={variety?.variety_name ?? ""}
-            required
+          <div className="hidden md:block"></div> {/* Spacer */}
+          
+          <GrowerCatalogSearch
+            growers={growers}
+            initialGrowerId={selectedCatalogEntry?.grower_id ?? ""}
+            initialVariety={varietyName}
+            onSelectEntry={handleCatalogSelect}
+            onManualVarietyChange={setVarietyName}
           />
+          
           <SketchInput
             label="Botanical name"
             name="botanical_name"
@@ -123,17 +150,17 @@ export function SeedPacketForm({ growers, plants, catalogEntry, packet }: SeedPa
         <input
           type="hidden"
           name="catalog_entry_id"
-          value={catalog?.id ?? catalogEntry?.id ?? ""}
+          value={selectedCatalogEntry?.id ?? ""}
         />
-        {catalog && (
+        {selectedCatalogEntry && (
           <div className="mt-4">
             <GerminationBadge
-              rate={catalog.germination_rate_pct}
-              growerName={catalog.growers?.name}
-              testDate={catalog.germination_test_date}
+              rate={selectedCatalogEntry.germination_rate_pct}
+              growerName={selectedCatalogEntry.growers?.name}
+              testDate={selectedCatalogEntry.germination_test_date}
             />
             <p className="mt-2 font-body text-sm text-[#2d2d2d]/60">
-              Germination data from grower catalog (read-only)
+              Germination data from {selectedCatalogEntry.growers?.name} catalog (read-only)
             </p>
           </div>
         )}
