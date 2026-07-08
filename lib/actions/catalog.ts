@@ -3,6 +3,17 @@
 import { createClient } from "@/lib/supabase/server";
 import type { CatalogEntry, Variety, Grower } from "@/types/database";
 
+export async function getVarietiesByPlantAction(commonName: string): Promise<string[]> {
+  if (!commonName.trim()) return [];
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("varieties")
+    .select("variety_name")
+    .ilike("common_name", commonName.trim())
+    .order("variety_name");
+  return Array.from(new Set(data?.map((d) => d.variety_name) ?? []));
+}
+
 export async function searchCatalogAction(
   growerId: string,
   query: string

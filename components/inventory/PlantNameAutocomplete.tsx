@@ -18,6 +18,7 @@ interface PlantNameAutocompleteProps {
   onCommonNameChange: (value: string) => void;
   onPlantSelect: (plant: PlantSpecies) => void;
   required?: boolean;
+  disabled?: boolean;
 }
 
 export function PlantNameAutocomplete({
@@ -26,6 +27,7 @@ export function PlantNameAutocomplete({
   onCommonNameChange,
   onPlantSelect,
   required,
+  disabled,
 }: PlantNameAutocompleteProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -36,7 +38,7 @@ export function PlantNameAutocomplete({
     return plants.filter((plant) => matchesQuery(plant, q));
   }, [plants, commonName]);
 
-  const showSuggestions = open && commonName.trim().length > 0 && filteredPlants.length > 0;
+  const showSuggestions = open && commonName.trim().length > 0 && filteredPlants.length > 0 && !disabled;
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -67,6 +69,7 @@ export function PlantNameAutocomplete({
           if (commonName.trim()) setOpen(true);
         }}
         required={required}
+        disabled={disabled}
         autoComplete="off"
       />
       {showSuggestions && (
