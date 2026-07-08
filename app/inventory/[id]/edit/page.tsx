@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SeedPacketForm } from "@/components/inventory/SeedPacketForm";
-import { getCurrentUserProfile, getGrowers, getPacketById } from "@/lib/queries";
+import { getCurrentUserProfile, getGrowers, getPacketById, getPlantSpecies } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function EditPacketPage({
@@ -18,7 +18,7 @@ export default async function EditPacketPage({
   if (!packet || packet.user_id !== user.id) notFound();
 
   const profile = await getCurrentUserProfile();
-  const growers = await getGrowers();
+  const [growers, plants] = await Promise.all([getGrowers(), getPlantSpecies()]);
 
   return (
     <>
@@ -30,7 +30,7 @@ export default async function EditPacketPage({
             {packet.varieties.common_name} · {packet.varieties.variety_name}
           </p>
           <div className="mt-8">
-            <SeedPacketForm growers={growers} packet={packet} />
+            <SeedPacketForm growers={growers} packet={packet} plants={plants} />
           </div>
         </div>
       </main>

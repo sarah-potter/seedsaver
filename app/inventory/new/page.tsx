@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { SeedPacketForm } from "@/components/inventory/SeedPacketForm";
-import { getCurrentUserProfile, getCatalogEntry, getGrowers } from "@/lib/queries";
+import { getCurrentUserProfile, getCatalogEntry, getGrowers, getPlantSpecies } from "@/lib/queries";
 import { createClient } from "@/lib/supabase/server";
 
 export default async function NewPacketPage({
@@ -15,8 +15,11 @@ export default async function NewPacketPage({
 
   const profile = await getCurrentUserProfile();
   const params = await searchParams;
-  const growers = await getGrowers();
-  const catalogEntry = params.catalog ? await getCatalogEntry(params.catalog) : null;
+  const [growers, catalogEntry, plants] = await Promise.all([
+    getGrowers(),
+    params.catalog ? getCatalogEntry(params.catalog) : Promise.resolve(null),
+    getPlantSpecies(),
+  ]);
 
   return (
     <>
@@ -30,7 +33,7 @@ export default async function NewPacketPage({
             </p>
           )}
           <div className="mt-8">
-            <SeedPacketForm growers={growers} catalogEntry={catalogEntry} />
+            <SeedPacketForm growers={growers} catalogEntry={catalogEntry} plants={plants} />
           </div>
         </div>
       </main>

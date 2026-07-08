@@ -5,7 +5,8 @@ import { SketchInput, SketchTextarea, SketchSelect } from "@/components/ui/Sketc
 import { SketchButton } from "@/components/ui/SketchButton";
 import { WobblyCard } from "@/components/ui/WobblyCard";
 import { GerminationBadge } from "@/components/ui/GerminationBadge";
-import type { CatalogEntry, Variety, Grower } from "@/types/database";
+import { PlantNameAutocomplete } from "@/components/inventory/PlantNameAutocomplete";
+import type { CatalogEntry, Variety, Grower, PlantSpecies } from "@/types/database";
 import type { PacketDetail } from "@/lib/queries";
 import { saveSeedPacketAction } from "@/lib/actions";
 import { Plus, Trash2 } from "lucide-react";
@@ -20,13 +21,18 @@ type ProvenanceDraft = {
 
 interface SeedPacketFormProps {
   growers: Grower[];
+  plants: PlantSpecies[];
   catalogEntry?: (CatalogEntry & { varieties: Variety; growers: Grower }) | null;
   packet?: PacketDetail | null;
 }
 
-export function SeedPacketForm({ growers, catalogEntry, packet }: SeedPacketFormProps) {
+export function SeedPacketForm({ growers, plants, catalogEntry, packet }: SeedPacketFormProps) {
   const variety = packet?.varieties ?? catalogEntry?.varieties;
   const catalog = packet?.catalog_entries ?? catalogEntry;
+
+  const [commonName, setCommonName] = useState(variety?.common_name ?? "");
+  const [botanicalName, setBotanicalName] = useState(variety?.botanical_name ?? "");
+  const [cropType, setCropType] = useState(variety?.crop_type ?? "");
 
   const [provenance, setProvenance] = useState<ProvenanceDraft[]>(
     packet?.provenance_events?.map((e) => ({
@@ -69,15 +75,22 @@ export function SeedPacketForm({ growers, catalogEntry, packet }: SeedPacketForm
     }
   };
 
+  const handlePlantSelect = (plant: PlantSpecies) => {
+    setCommonName(plant.common_name);
+    setBotanicalName(plant.botanical_name);
+    setCropType(plant.crop_type);
+  };
+
   return (
     <form action={handleSubmit} className="space-y-8">
       <WobblyCard decoration="tape">
         <h2 className="font-heading text-xl font-bold">Identity</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <SketchInput
-            label="Plant name"
-            name="common_name"
-            defaultValue={variety?.common_name ?? ""}
+          <PlantNameAutocomplete
+            plants={plants}
+            commonName={commonName}
+            onCommonNameChange={setCommonName}
+            onPlantSelect={handlePlantSelect}
             required
           />
           <SketchInput
@@ -89,14 +102,23 @@ export function SeedPacketForm({ growers, catalogEntry, packet }: SeedPacketForm
           <SketchInput
             label="Botanical name"
             name="botanical_name"
-            defaultValue={variety?.botanical_name ?? ""}
+            value={botanicalName}
+            onChange={(e) => setBotanicalName(e.target.value)}
           />
-          <SketchInput
+          <SketchSelect
             label="Crop type"
             name="crop_type"
-            defaultValue={variety?.crop_type ?? ""}
-            placeholder="vegetable, herb, flower…"
-          />
+            value={cropType}
+            onChange={(e) => setCropType(e.target.value)}
+          >
+            <option value="">—</option>
+            <option value="vegetable">Vegetable</option>
+            <option value="herb">Herb</option>
+            <option value="flower">Flower</option>
+            <option value="fruit">Fruit</option>
+            <option value="grain">Grain</option>
+            <option value="cover_crop">Cover crop</option>
+          </SketchSelect>
         </div>
         <input
           type="hidden"

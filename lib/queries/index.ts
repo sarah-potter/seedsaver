@@ -7,6 +7,7 @@ import type {
   SeedPacket,
   ProvenanceEvent,
   Photo,
+  PlantSpecies,
 } from "@/types/database";
 
 export async function getCurrentUserProfile(): Promise<Profile | null> {
@@ -29,6 +30,15 @@ export async function getGrowers(): Promise<Grower[]> {
   const supabase = await createClient();
   const { data } = await supabase.from("growers").select("*").order("name");
   return (data ?? []) as Grower[];
+}
+
+export async function getPlantSpecies(): Promise<PlantSpecies[]> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("plant_species")
+    .select("id, common_name, botanical_name, crop_type, aliases")
+    .order("common_name");
+  return (data ?? []) as PlantSpecies[];
 }
 
 export async function getGrowerBySlug(slug: string): Promise<Grower | null> {

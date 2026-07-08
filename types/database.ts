@@ -2,6 +2,7 @@ export type GrowerType = "company" | "grower" | "exchange";
 export type PacketVisibility = "private" | "profile_visible";
 export type PacketUnit = "seeds" | "packet" | "g";
 export type ProvenanceEventType = "purchased" | "saved" | "traded" | "gifted";
+export type CropType = "vegetable" | "herb" | "flower" | "fruit" | "grain" | "cover_crop";
 
 export interface Database {
   public: {
@@ -197,6 +198,23 @@ export interface Database {
         };
         Update: Partial<Database["public"]["Tables"]["photos"]["Insert"]>;
       };
+      plant_species: {
+        Row: {
+          id: string;
+          common_name: string;
+          botanical_name: string;
+          crop_type: CropType;
+          aliases: string[];
+        };
+        Insert: {
+          id?: string;
+          common_name: string;
+          botanical_name: string;
+          crop_type: CropType;
+          aliases?: string[];
+        };
+        Update: Partial<Database["public"]["Tables"]["plant_species"]["Insert"]>;
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
@@ -211,6 +229,7 @@ export type CatalogEntry = Database["public"]["Tables"]["catalog_entries"]["Row"
 export type SeedPacket = Database["public"]["Tables"]["seed_packets"]["Row"];
 export type ProvenanceEvent = Database["public"]["Tables"]["provenance_events"]["Row"];
 export type Photo = Database["public"]["Tables"]["photos"]["Row"];
+export type PlantSpecies = Database["public"]["Tables"]["plant_species"]["Row"];
 
 export type CatalogEntryWithRelations = CatalogEntry & {
   growers: Grower;
