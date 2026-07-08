@@ -18,7 +18,7 @@ export default async function LoginPage({
       <main className="flex flex-1 items-center justify-center px-6 py-20">
         <WobblyCard decoration="tape" className="w-full max-w-md">
           <h1 className="font-heading text-3xl font-bold">Welcome back</h1>
-          <p className="mt-2 font-body text-[#2d2d2d]/70">Log in to your seed catalog</p>
+          <p className="mt-2 font-body text-[var(--color-pencil)]/70">Log in to your seed catalog</p>
 
           <form action={loginAction} className="mt-8 space-y-4">
             {params.redirect && (
@@ -26,7 +26,7 @@ export default async function LoginPage({
             )}
             <SketchInput label="Email" name="email" type="email" required autoComplete="email" />
             <SketchInput label="Password" name="password" type="password" required autoComplete="current-password" />
-            {params.error && <p className="text-[#ff4d4d]">{params.error}</p>}
+            {params.error && <p className="text-[var(--color-danger-500)]">{params.error}</p>}
             <SketchButton type="submit" className="w-full">
               Log in
             </SketchButton>
@@ -34,7 +34,7 @@ export default async function LoginPage({
 
           <p className="mt-6 text-center font-body">
             New here?{" "}
-            <Link href="/signup" className="text-[#2d5da1] underline decoration-wavy underline-offset-4">
+            <Link href="/signup" className="hover:text-[var(--color-primary-500)] hover:underline decoration-wavy underline-offset-4">
               Sign up
             </Link>
           </p>

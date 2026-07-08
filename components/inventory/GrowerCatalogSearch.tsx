@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { SketchInput, SketchSelect } from "@/components/ui/SketchInput";
+import { SketchSelect } from "@/components/ui/SketchInput";
 import { SketchButton } from "@/components/ui/SketchButton";
 import { searchCatalogAction } from "@/lib/actions/catalog";
 import { wobblySm, shadows } from "@/lib/design-tokens";
@@ -70,11 +70,11 @@ export function GrowerCatalogSearch({
       </SketchSelect>
 
       <div className="relative flex flex-col gap-1">
-        <label className="font-body text-base text-[#2d2d2d]">Variety</label>
+        <label className="font-body text-base text-[var(--color-pencil)]">Variety</label>
         <div className="flex gap-2">
           <input
             type="text"
-            className="h-12 w-full border-2 border-[#2d2d2d] bg-white px-4 font-body text-[#2d2d2d] placeholder:text-[#2d2d2d]/40 focus:border-[#2d5da1] focus:outline-none focus:ring-2 focus:ring-[#2d5da1]/20"
+            className="h-12 w-full border-2 border-[var(--color-pencil)] bg-white px-4 font-body text-[var(--color-pencil)] placeholder:text-[var(--color-pencil)]/40 focus:border-[var(--color-primary-500)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)]/20"
             style={{ borderRadius: wobblySm }}
             value={query}
             onChange={(e) => {
@@ -103,14 +103,14 @@ export function GrowerCatalogSearch({
 
         {open && results.length > 0 && (
           <ul
-            className="absolute top-full z-20 mt-1 max-h-64 w-full overflow-y-auto border-2 border-[#2d2d2d] bg-white"
+            className="absolute top-full z-20 mt-1 max-h-64 w-full overflow-y-auto border-2 border-[var(--color-pencil)] bg-white"
             style={{ borderRadius: wobblySm, boxShadow: shadows.standard }}
           >
             {results.map((entry) => (
               <li key={entry.id}>
                 <button
                   type="button"
-                  className="flex w-full flex-col px-4 py-3 text-left font-body hover:bg-[#fff9c4] border-b border-[#2d2d2d]/10 last:border-0"
+                  className="flex w-full flex-col px-4 py-3 text-left font-body hover:bg-[var(--color-postit)] border-b border-[var(--color-pencil)]/10 last:border-0"
                   onClick={() => {
                     onSelectEntry(entry);
                     setOpen(false);
@@ -118,11 +118,11 @@ export function GrowerCatalogSearch({
                   }}
                 >
                   <span className="font-heading text-base font-bold">{entry.product_name}</span>
-                  <span className="text-sm text-[#2d2d2d]/70">
+                  <span className="text-sm text-[var(--color-pencil)]/70">
                     {entry.varieties.common_name} · {entry.varieties.variety_name}
                   </span>
                   {entry.germination_rate_pct && (
-                    <span className="mt-1 inline-block bg-[#fff9c4] px-2 py-0.5 text-xs border border-[#2d2d2d]/20 rounded">
+                    <span className="mt-1 inline-block bg-[var(--color-postit)] px-2 py-0.5 text-xs border border-[var(--color-pencil)]/20 rounded">
                       {entry.germination_rate_pct}% germ
                     </span>
                   )}
@@ -134,15 +134,14 @@ export function GrowerCatalogSearch({
         
         {open && !isSearching && results.length === 0 && query.trim() && growerId && (
           <div
-            className="absolute top-full z-20 mt-1 w-full border-2 border-[#2d2d2d] bg-white p-4 text-center font-body text-sm text-[#2d2d2d]/70"
+            className="absolute top-full z-20 mt-1 w-full border-2 border-[var(--color-pencil)] bg-white p-4 text-center font-body text-sm text-[var(--color-pencil)]/70"
             style={{ borderRadius: wobblySm, boxShadow: shadows.standard }}
           >
             <p>Not found in {growers.find(g => g.id === growerId)?.name} catalog.</p>
-            <p className="mt-1 text-xs">We'll save it as a manual entry for now.</p>
+            <p className="mt-1 text-xs">We&apos;ll save it as a manual entry for now.</p>
           </div>
         )}
       </div>
-      <input type="hidden" name="variety_name" value={query} />
     </div>
   );
 }

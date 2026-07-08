@@ -112,15 +112,16 @@ export type PacketWithRelations = SeedPacket & {
   varieties: Variety;
   catalog_entries: (CatalogEntry & { growers: Grower }) | null;
   provenance_events: ProvenanceEvent[];
+  photos: Photo[];
 };
 
 export type PacketDetail = PacketWithRelations & {
-  photos: Photo[];
 };
 
 export type PublicPacket = SeedPacket & {
   varieties: Variety;
   catalog_entries: (CatalogEntry & { growers: Grower }) | null;
+  photos: Photo[];
 };
 
 export async function getUserPackets(userId: string): Promise<PacketWithRelations[]> {
@@ -128,10 +129,20 @@ export async function getUserPackets(userId: string): Promise<PacketWithRelation
   const { data } = await supabase
     .from("seed_packets")
     .select(
-      `*, varieties(*), catalog_entries(*, growers(*)), provenance_events!provenance_events_seed_packet_id_fkey(*)`
+      `*, varieties(*), catalog_entries(*, growers(*)), provenance_events!provenance_events_seed_packet_id_fkey(*), photos(*)`
     )
     .eq("user_id", userId)
     .order("updated_at", { ascending: false });
+    
+  // Sort provenance events by event_order
+  if (data) {
+    data.forEach(packet => {
+      if (packet.provenance_events) {
+        packet.provenance_events.sort((a: ProvenanceEvent, b: ProvenanceEvent) => (a.event_order ?? 0) - (b.event_order ?? 0));
+      }
+    });
+  }
+  
   return (data ?? []) as PacketWithRelations[];
 }
 
@@ -143,11 +154,18 @@ export async function getPacketById(id: string): Promise<PacketDetail | null> {
       `*, varieties(*), catalog_entries(*, growers(*)), provenance_events!provenance_events_seed_packet_id_fkey(*), photos(*)`
     )
     .eq("id", id)
-    .single();
+    .maybeSingle();
   
   if (error) {
     console.error("getPacketById error:", error);
   }
+  
+  if (data && data.provenance_events) {
+    data.provenance_events.sort((a: ProvenanceEvent, b: ProvenanceEvent) => (a.event_order ?? 0) - (b.event_order ?? 0));
+  }
+  
+  // Return null if data isn't found instead of throwing 404 immediately
+  if (!data) return null;
   
   return data as PacketDetail | null;
 }
@@ -169,7 +187,7 @@ export async function getPublicPackets(
   const supabase = await createClient();
   let query = supabase
     .from("seed_packets")
-    .select(`*, varieties(*), catalog_entries(*, growers(*))`)
+    .select(`*, varieties(*), catalog_entries(*, growers(*)), photos(*)`)
     .eq("user_id", userId)
     .eq("visibility", "profile_visible")
     .order("updated_at", { ascending: false });
@@ -178,11 +196,6 @@ export async function getPublicPackets(
 
   const { data } = await query;
   return (data ?? []) as PublicPacket[];
-}
-
-export function getPhotoUrl(storagePath: string) {
-  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  return `${base}/storage/v1/object/public/packet-photos/${storagePath}`;
 }
 
 export function summarizeProvenance(

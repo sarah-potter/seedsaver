@@ -26,6 +26,7 @@ export function VarietyNameAutocomplete({
     if (commonName.trim()) {
       getVarietiesByPlantAction(commonName).then(setVarieties);
     } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setVarieties([]);
     }
   }, [commonName]);
@@ -66,15 +67,15 @@ export function VarietyNameAutocomplete({
       />
       {showSuggestions && (
         <ul
-          className="absolute top-full z-20 mt-1 max-h-48 w-full overflow-y-auto border-2 border-[#2d2d2d] bg-white"
+          className="absolute top-full z-20 mt-1 max-h-48 w-full overflow-y-auto border-2 border-[var(--color-pencil)] bg-white"
           style={{ borderRadius: wobblySm, boxShadow: shadows.standard }}
           role="listbox"
         >
           {filtered.map((v) => (
-            <li key={v} role="option">
+            <li key={v} role="option" aria-selected="false">
               <button
                 type="button"
-                className="flex w-full px-4 py-2 text-left font-body hover:bg-[#fff9c4]"
+                className="flex w-full px-4 py-2 text-left font-body hover:bg-[var(--color-postit)]"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => {
                   onVarietyNameChange(v);

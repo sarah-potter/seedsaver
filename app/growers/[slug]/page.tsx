@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/ui/SiteHeader";
 import { WobblyCard } from "@/components/ui/WobblyCard";
 import { SketchButton } from "@/components/ui/SketchButton";
 import { GerminationBadge } from "@/components/ui/GerminationBadge";
-import { getGrowerBySlug, getCatalogEntriesForGrower } from "@/lib/queries";
+import { getGrowerBySlug, getCatalogEntriesForGrower, getCurrentUserProfile } from "@/lib/queries";
 import { ExternalLink } from "lucide-react";
 
 export default async function GrowerDetailPage({
@@ -17,19 +17,20 @@ export default async function GrowerDetailPage({
   if (!grower) notFound();
 
   const catalog = await getCatalogEntriesForGrower(grower.id);
+  const profile = await getCurrentUserProfile();
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader user={profile} />
       <main className="flex-1 px-6 py-12">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-[1600px]">
           <WobblyCard decoration="tack" className="-rotate-1">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="font-body text-sm capitalize text-[#2d2d2d]/60">{grower.type}</p>
+                <p className="font-body text-sm capitalize text-[var(--color-pencil)]/60">{grower.type}</p>
                 <h1 className="font-heading text-4xl font-bold">{grower.name}</h1>
                 {grower.location && (
-                  <p className="mt-2 font-body text-lg text-[#2d2d2d]/70">{grower.location}</p>
+                  <p className="mt-2 font-body text-lg text-[var(--color-pencil)]/70">{grower.location}</p>
                 )}
               </div>
               {grower.website && (
@@ -37,13 +38,13 @@ export default async function GrowerDetailPage({
                   href={grower.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 font-body text-[#2d5da1] underline decoration-wavy underline-offset-4"
+                  className="flex items-center gap-1 font-body hover:text-[var(--color-primary-500)] hover:underline decoration-wavy underline-offset-4"
                 >
                   Website <ExternalLink className="h-4 w-4" strokeWidth={2.5} />
                 </a>
               )}
             </div>
-            {grower.bio && <p className="mt-4 font-body text-lg text-[#2d2d2d]/80">{grower.bio}</p>}
+            {grower.bio && <p className="mt-4 font-body text-lg text-[var(--color-pencil)]/80">{grower.bio}</p>}
           </WobblyCard>
 
           <h2 className="mt-12 font-heading text-2xl font-bold">Catalog</h2>
@@ -58,11 +59,11 @@ export default async function GrowerDetailPage({
                 >
                   <div>
                     <h3 className="font-heading text-xl font-bold">{entry.product_name}</h3>
-                    <p className="font-body text-[#2d2d2d]/70">
+                    <p className="font-body text-[var(--color-pencil)]/70">
                       {variety.common_name} · {variety.variety_name}
                     </p>
                     {entry.days_to_germination && (
-                      <p className="mt-1 font-body text-sm text-[#2d2d2d]/60">
+                      <p className="mt-1 font-body text-sm text-[var(--color-pencil)]/60">
                         ~{entry.days_to_germination} days to germinate
                         {entry.planting_depth && ` · sow ${entry.planting_depth} deep`}
                       </p>
@@ -90,7 +91,7 @@ export default async function GrowerDetailPage({
           )}
 
           <div className="mt-8">
-            <Link href="/growers" className="font-body text-[#2d5da1] underline decoration-wavy underline-offset-4">
+            <Link href="/growers" className="font-body hover:text-[var(--color-primary-500)] hover:underline decoration-wavy underline-offset-4">
               ← All growers
             </Link>
           </div>

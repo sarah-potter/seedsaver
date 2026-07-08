@@ -24,11 +24,11 @@ export default async function InventoryPage({
     <>
       <SiteHeader user={profile} />
       <main className="flex-1 px-6 py-12">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-[1600px]">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h1 className="font-heading text-4xl font-bold">My Packets</h1>
-              <p className="mt-2 font-body text-lg text-[#2d2d2d]/70">
+              <p className="mt-2 font-body text-lg text-[var(--color-pencil)]/70">
                 {packets.length} packet{packets.length !== 1 ? "s" : ""} in your collection
               </p>
             </div>
@@ -38,7 +38,7 @@ export default async function InventoryPage({
           <div className="mt-4">
             <Link
               href={showExtended ? "/inventory" : "/inventory?extended=1"}
-              className="font-body text-[#2d5da1] underline decoration-wavy underline-offset-4"
+              className="font-body hover:text-[var(--color-primary-500)] hover:underline decoration-wavy underline-offset-4"
             >
               {showExtended ? "Show basic view" : "Show more columns"}
             </Link>

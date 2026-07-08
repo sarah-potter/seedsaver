@@ -42,6 +42,7 @@ export interface Database {
           bio: string | null;
           logo_url: string | null;
           location: string | null;
+          status: "pending" | "approved" | "rejected";
           created_at: string;
         };
         Insert: {
@@ -53,6 +54,7 @@ export interface Database {
           bio?: string | null;
           logo_url?: string | null;
           location?: string | null;
+          status?: "pending" | "approved" | "rejected";
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["growers"]["Insert"]>;
@@ -64,6 +66,9 @@ export interface Database {
           variety_name: string;
           botanical_name: string | null;
           crop_type: string | null;
+          life_cycle: string | null;
+          days_to_maturity: number | null;
+          days_to_germination: number | null;
           tags: string[];
           created_at: string;
         };
@@ -73,6 +78,9 @@ export interface Database {
           variety_name: string;
           botanical_name?: string | null;
           crop_type?: string | null;
+          life_cycle?: string | null;
+          days_to_maturity?: number | null;
+          days_to_germination?: number | null;
           tags?: string[];
           created_at?: string;
         };
@@ -91,6 +99,8 @@ export interface Database {
           germination_method: string | null;
           germination_notes: string | null;
           days_to_germination: number | null;
+          days_to_maturity: number | null;
+          life_cycle: string | null;
           planting_depth: string | null;
           spacing_notes: string | null;
           product_url: string | null;
@@ -109,6 +119,8 @@ export interface Database {
           germination_method?: string | null;
           germination_notes?: string | null;
           days_to_germination?: number | null;
+          days_to_maturity?: number | null;
+          life_cycle?: string | null;
           planting_depth?: string | null;
           spacing_notes?: string | null;
           product_url?: string | null;

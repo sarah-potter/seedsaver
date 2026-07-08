@@ -1,21 +1,79 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #fdfbf7;
-  --color-pencil: #2d2d2d;
-  --color-muted: #e5e0d8;
-  --color-marker: #ff4d4d;
-  --color-ballpoint: #2d5da1;
-  --color-postit: #fff9c4;
+  /* Mapped Old Stationery Theme to New Figma Palette */
+  --color-paper: #fdfbf7; /* Old Paper Color */
+  --color-pencil: var(--color-gray-900);
+  --color-muted: var(--color-gray-200);
+  --color-marker: var(--color-primary-500); /* Plum */
+  --color-ballpoint: var(--color-secondary-500); /* Coral/Orange */
+  --color-postit: var(--color-tertiary-500); /* Teal */
+  
+  /* New Figma Palette */
+  /* Primary (Plum) */
+  --color-primary-300: #a30090;
+  --color-primary-500: #7d146d;
+  --color-primary-700: #4e1743;
+
+  /* Secondary (Orange/Coral) */
+  --color-secondary-100: #ff5a58;
+  --color-secondary-300: #ff805e;
+  --color-secondary-500: #ff9662;
+
+  /* Tertiary (Teal) */
+  --color-tertiary-300: #6cf7d6;
+  --color-tertiary-500: #1fdbca;
+
+  /* Quaternary (Pink) */
+  --color-quaternary-500: #d993b2;
+
+  /* Danger */
+  --color-danger-100: #ff5f72;
+  --color-danger-300: #e71d36;
+  --color-danger-500: #d1001a;
+  --color-danger-700: #9e0014;
+
+  /* Warning */
+  --color-warning-100: #ffa85e;
+  --color-warning-300: #ff7f11;
+  --color-warning-500: #e76b00;
+  --color-warning-700: #c05900;
+
+  /* Support (Success) */
+  --color-support-100: #5ac48d;
+  --color-support-300: #40b378;
+  --color-support-500: #209e5d;
+  --color-support-700: #21764b;
+
+  /* Information */
+  --color-info-100: #7cc8ff;
+  --color-info-300: #0496ff;
+  --color-info-500: #007fdb;
+  --color-info-700: #0064ac;
+  --color-info-900: #005999;
+
+  /* Grayscale */
+  --color-gray-50: #ffffff;
+  --color-gray-100: #f0efef;
+  --color-gray-200: #e1e0df;
+  --color-gray-400: #b4b1af;
+  --color-gray-500: #858585;
+  --color-gray-800: #3c3e45;
+  --color-gray-900: #131416;
+  
+  /* Extra Grays */
+  --color-gray-extra-100: #dad7d5;
+  --color-gray-extra-500: #595959;
+  --color-gray-extra-600: #585865;
+  --color-gray-extra-900: #252525;
+
   --font-heading: var(--font-kalam);
   --font-body: var(--font-patrick);
 }
 
 body {
-  background-color: #fdfbf7;
-  background-image: radial-gradient(#e5e0d8 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: #2d2d2d;
+  background-color: var(--color-paper);
+  color: var(--color-pencil);
   font-family: var(--font-patrick), cursive;
 }
 

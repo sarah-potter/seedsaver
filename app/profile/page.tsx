@@ -21,13 +21,13 @@ export default async function ProfilePage({
     <>
       <SiteHeader user={profile} />
       <main className="flex-1 px-6 py-12">
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-[1600px]">
           <WobblyCard decoration={isOnboarding ? "tape" : "none"}>
             <h1 className="font-heading text-3xl font-bold">
               {isOnboarding ? "Set up your profile" : "Edit profile"}
             </h1>
             {isOnboarding && (
-              <p className="mt-2 font-body text-[#2d2d2d]/70">
+              <p className="mt-2 font-body text-[var(--color-pencil)]/70">
                 Pick a username — this is how other gardeners will find your catalog.
               </p>
             )}
@@ -65,7 +65,7 @@ export default async function ProfilePage({
                 defaultValue={profile.bio ?? ""}
                 placeholder="Tell fellow gardeners about your garden…"
               />
-              {params.error && <p className="text-[#ff4d4d]">{params.error}</p>}
+              {params.error && <p className="text-[var(--color-danger-500)]">{params.error}</p>}
               <SketchButton type="submit" className="w-full">
                 Save profile
               </SketchButton>

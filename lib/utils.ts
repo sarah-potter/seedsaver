@@ -16,3 +16,8 @@ export function slugify(text: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
+
+export function getPhotoUrl(storagePath: string) {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://hceddvggyvjzwrwnkltr.supabase.co";
+  return `${base}/storage/v1/object/public/packet-photos/${storagePath}`;
+}

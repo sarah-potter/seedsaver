@@ -8,30 +8,27 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ user }: SiteHeaderProps) {
   return (
-    <header className="border-b-2 border-dashed border-[#2d2d2d]/30 px-6 py-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 bg-[var(--color-paper)]/90 backdrop-blur-md border-b-2 border-dashed border-[var(--color-pencil)]/30 px-6 py-4">
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="flex h-10 w-10 items-center justify-center border-2 border-[#2d2d2d] bg-[#fff9c4] -rotate-2 group-hover:rotate-1 transition-transform duration-100"
+          <div className="flex h-10 w-10 items-center justify-center border-2 border-[var(--color-pencil)] bg-[var(--color-postit)] -rotate-2 group-hover:rotate-1 transition-transform duration-100"
             style={{ borderRadius: "255px 15px 225px 15px / 15px 225px 15px 255px" }}>
-            <Sprout className="h-5 w-5 text-[#2d2d2d]" strokeWidth={2.5} />
+            <Sprout className="h-5 w-5 text-[var(--color-pencil)]" strokeWidth={2.5} />
           </div>
-          <span className="font-heading text-2xl font-bold text-[#2d2d2d]">Seedz</span>
+          <span className="font-heading text-2xl font-bold text-[var(--color-pencil)]">Seedz</span>
         </Link>
 
         <nav className="flex items-center gap-3 font-body text-lg">
-          <Link href="/growers" className="hover:underline decoration-wavy decoration-[#ff4d4d] underline-offset-4">
+          <Link href="/growers" className="hover:text-[var(--color-primary-500)] hover:underline decoration-wavy underline-offset-4">
             Growers
           </Link>
           {user ? (
             <>
-              <Link href="/inventory" className="hover:underline decoration-wavy decoration-[#ff4d4d] underline-offset-4">
+              <Link href="/inventory" className="hover:text-[var(--color-primary-500)] hover:underline decoration-wavy underline-offset-4">
                 My Packets
               </Link>
-              <Link href={`/u/${user.username}`} className="hover:underline decoration-wavy decoration-[#ff4d4d] underline-offset-4">
+              <SketchButton href={`/u/${user.username}`} variant="secondary" className="h-10 px-4 text-base">
                 @{user.username}
-              </Link>
-              <SketchButton href="/profile" variant="secondary" className="h-10 px-4 text-base">
-                Profile
               </SketchButton>
             </>
           ) : (

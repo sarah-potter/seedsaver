@@ -22,15 +22,15 @@ export default async function PublicCatalogPage({
     <>
       <SiteHeader user={currentUser} />
       <main className="flex-1 px-6 py-12">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-[1600px]">
           <Link
             href={`/u/${username}`}
-            className="font-body text-[#2d5da1] underline decoration-wavy underline-offset-4"
+            className="font-body hover:text-[var(--color-primary-500)] hover:underline decoration-wavy underline-offset-4"
           >
             ← {profile.display_name}&apos;s profile
           </Link>
           <h1 className="mt-6 font-heading text-4xl font-bold">Seed catalog</h1>
-          <p className="mt-2 font-body text-lg text-[#2d2d2d]/70">
+          <p className="mt-2 font-body text-lg text-[var(--color-pencil)]/70">
             {packets.length} packet{packets.length !== 1 ? "s" : ""} from @{username}
           </p>
 

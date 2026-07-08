@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { WobblyCard } from "@/components/ui/WobblyCard";
-import { getGrowers } from "@/lib/queries";
+import { getGrowers, getCurrentUserProfile } from "@/lib/queries";
 import { Building2, Sprout, Users } from "lucide-react";
 
 const typeIcons = {
@@ -12,14 +12,15 @@ const typeIcons = {
 
 export default async function GrowersPage() {
   const growers = await getGrowers();
+  const profile = await getCurrentUserProfile();
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader user={profile} />
       <main className="flex-1 px-6 py-12">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-[1600px]">
           <h1 className="font-heading text-4xl font-bold md:text-5xl">Growers &amp; Companies</h1>
-          <p className="mt-3 font-body text-xl text-[#2d2d2d]/70">
+          <p className="mt-3 font-body text-xl text-[var(--color-pencil)]/70">
             Browse seed catalogs with germination data from the source.
           </p>
 
@@ -32,23 +33,23 @@ export default async function GrowersPage() {
                   <WobblyCard
                     decoration={i % 2 === 0 ? "tape" : "none"}
                     rotation={rotations[i % rotations.length]}
-                    className="h-full hover:shadow-[4px_4px_0px_0px_#2d2d2d] transition-shadow duration-100"
+                    className="h-full hover:shadow-[4px_4px_0px_0px_var(--color-pencil)] transition-shadow duration-100"
                   >
                     <div className="flex items-start gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[#2d2d2d] bg-[#fff9c4]"
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-[var(--color-pencil)] bg-[var(--color-postit)]"
                         style={{ borderRadius: "255px 15px 225px 15px / 15px 225px 15px 255px" }}>
                         <Icon strokeWidth={2.5} className="h-6 w-6" />
                       </div>
                       <div>
                         <h2 className="font-heading text-xl font-bold">{grower.name}</h2>
-                        <p className="font-body text-sm capitalize text-[#2d2d2d]/60">{grower.type}</p>
+                        <p className="font-body text-sm capitalize text-[var(--color-pencil)]/60">{grower.type}</p>
                         {grower.location && (
-                          <p className="mt-1 font-body text-sm text-[#2d2d2d]/70">{grower.location}</p>
+                          <p className="mt-1 font-body text-sm text-[var(--color-pencil)]/70">{grower.location}</p>
                         )}
                       </div>
                     </div>
                     {grower.bio && (
-                      <p className="mt-4 line-clamp-2 font-body text-[#2d2d2d]/80">{grower.bio}</p>
+                      <p className="mt-4 line-clamp-2 font-body text-[var(--color-pencil)]/80">{grower.bio}</p>
                     )}
                   </WobblyCard>
                 </Link>

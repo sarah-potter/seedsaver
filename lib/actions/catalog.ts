@@ -16,17 +16,28 @@ export async function getVarietiesByPlantAction(commonName: string): Promise<str
 
 export async function searchCatalogAction(
   growerId: string,
-  query: string
+  query: string,
+  commonName?: string
 ): Promise<(CatalogEntry & { varieties: Variety; growers: Grower })[]> {
   if (!query.trim() || !growerId) return [];
 
   const supabase = await createClient();
-  const { data } = await supabase
+  const q = query.trim();
+  let builder = supabase
     .from("catalog_entries")
     .select("*, varieties!inner(*), growers(*)")
     .eq("grower_id", growerId)
-    .ilike("varieties.variety_name", `%${query.trim()}%`)
-    .limit(10);
+    .or(`varieties.variety_name.ilike.%${q}%,product_name.ilike.%${q}%`);
+
+  if (commonName?.trim()) {
+    builder = builder.ilike("varieties.common_name", `%${commonName.trim()}%`);
+  }
+
+  const { data, error } = await builder.limit(10);
+  if (error) {
+    console.error("searchCatalogAction error:", error);
+    return [];
+  }
 
   return (data ?? []) as (CatalogEntry & { varieties: Variety; growers: Grower })[];
 }

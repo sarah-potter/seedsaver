@@ -31,10 +31,10 @@ export default async function PacketDetailPage({
     <>
       <SiteHeader user={profile} />
       <main className="flex-1 px-6 py-12">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-[800px]">
           <Link
             href={isOwner ? "/inventory" : "/"}
-            className="font-body text-[#2d5da1] underline decoration-wavy underline-offset-4"
+            className="font-body hover:text-[var(--color-primary-500)] hover:underline hover:decoration-wavy underline-offset-4"
           >
             ← Back
           </Link>
@@ -42,14 +42,16 @@ export default async function PacketDetailPage({
             <PacketDetail packet={packet} isOwner={isOwner} />
           </div>
           {isOwner && (
-            <div className="mt-8 space-y-8">
-              <PhotoUpload packetId={packet.id} />
+            <div className="mt-8 flex justify-end gap-4">
               <form action={deleteSeedPacketAction}>
                 <input type="hidden" name="packetId" value={packet.id} />
-                <SketchButton type="submit" variant="secondary" className="text-[#ff4d4d]">
+                <button type="submit" className="flex h-12 items-center font-body text-lg text-[var(--color-danger-500)] hover:underline decoration-wavy underline-offset-4">
                   Delete packet
-                </SketchButton>
+                </button>
               </form>
+              <SketchButton href={`/inventory/${packet.id}/edit`}>
+                Edit packet
+              </SketchButton>
             </div>
           )}
         </div>

@@ -12,21 +12,21 @@ export function SketchInput({ label, error, className, id, ...props }: SketchInp
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label htmlFor={inputId} className="font-body text-base text-[#2d2d2d]">
+        <label htmlFor={inputId} className="font-body text-base text-[var(--color-pencil)]">
           {label}
         </label>
       )}
       <input
         id={inputId}
         className={cn(
-          "h-12 w-full border-2 border-[#2d2d2d] bg-white px-4 font-body text-[#2d2d2d] placeholder:text-[#2d2d2d]/40",
-          "focus:border-[#2d5da1] focus:outline-none focus:ring-2 focus:ring-[#2d5da1]/20",
+          "h-12 w-full border-2 border-[var(--color-pencil)] bg-white px-4 font-body text-[var(--color-pencil)] placeholder:text-[var(--color-pencil)]/40",
+          "focus:border-[var(--color-primary-500)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)]/20",
           className
         )}
         style={{ borderRadius: wobblySm }}
         {...props}
       />
-      {error && <p className="text-sm text-[#ff4d4d]">{error}</p>}
+      {error && <p className="text-sm text-[var(--color-danger-500)]">{error}</p>}
     </div>
   );
 }
@@ -42,21 +42,21 @@ export function SketchTextarea({ label, error, className, id, ...props }: Sketch
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label htmlFor={inputId} className="font-body text-base text-[#2d2d2d]">
+        <label htmlFor={inputId} className="font-body text-base text-[var(--color-pencil)]">
           {label}
         </label>
       )}
       <textarea
         id={inputId}
         className={cn(
-          "min-h-24 w-full border-2 border-[#2d2d2d] bg-white px-4 py-3 font-body text-[#2d2d2d] placeholder:text-[#2d2d2d]/40",
-          "focus:border-[#2d5da1] focus:outline-none focus:ring-2 focus:ring-[#2d5da1]/20",
+          "min-h-24 w-full border-2 border-[var(--color-pencil)] bg-white px-4 py-3 font-body text-[var(--color-pencil)] placeholder:text-[var(--color-pencil)]/40",
+          "focus:border-[var(--color-primary-500)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)]/20",
           className
         )}
         style={{ borderRadius: wobblySm }}
         {...props}
       />
-      {error && <p className="text-sm text-[#ff4d4d]">{error}</p>}
+      {error && <p className="text-sm text-[var(--color-danger-500)]">{error}</p>}
     </div>
   );
 }
@@ -72,15 +72,15 @@ export function SketchSelect({ label, error, className, id, children, ...props }
   return (
     <div className="flex flex-col gap-1">
       {label && (
-        <label htmlFor={inputId} className="font-body text-base text-[#2d2d2d]">
+        <label htmlFor={inputId} className="font-body text-base text-[var(--color-pencil)]">
           {label}
         </label>
       )}
       <select
         id={inputId}
         className={cn(
-          "h-12 w-full border-2 border-[#2d2d2d] bg-white px-4 font-body text-[#2d2d2d]",
-          "focus:border-[#2d5da1] focus:outline-none focus:ring-2 focus:ring-[#2d5da1]/20",
+          "h-12 w-full border-2 border-[var(--color-pencil)] bg-white px-4 font-body text-[var(--color-pencil)]",
+          "focus:border-[var(--color-primary-500)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary-500)]/20",
           className
         )}
         style={{ borderRadius: wobblySm }}
@@ -88,7 +88,7 @@ export function SketchSelect({ label, error, className, id, children, ...props }
       >
         {children}
       </select>
-      {error && <p className="text-sm text-[#ff4d4d]">{error}</p>}
+      {error && <p className="text-sm text-[var(--color-danger-500)]">{error}</p>}
     </div>
   );
 }

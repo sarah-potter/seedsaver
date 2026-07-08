@@ -71,20 +71,20 @@ export function PlantNameAutocomplete({
       />
       {showSuggestions && (
         <ul
-          className="absolute top-full z-20 mt-1 max-h-48 w-full overflow-y-auto border-2 border-[#2d2d2d] bg-white"
+          className="absolute top-full z-20 mt-1 max-h-48 w-full overflow-y-auto border-2 border-[var(--color-pencil)] bg-white"
           style={{ borderRadius: wobblySm, boxShadow: shadows.standard }}
           role="listbox"
         >
           {filteredPlants.map((plant) => (
-            <li key={plant.id} role="option">
+            <li key={plant.id} role="option" aria-selected="false">
               <button
                 type="button"
-                className="flex w-full flex-col px-4 py-2 text-left font-body hover:bg-[#fff9c4]"
+                className="flex w-full flex-col px-4 py-2 text-left font-body hover:bg-[var(--color-postit)]"
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => handleSelect(plant)}
               >
                 <span className="font-heading text-base font-bold">{plant.common_name}</span>
-                <span className="text-sm text-[#2d2d2d]/60 italic">{plant.botanical_name}</span>
+                <span className="text-sm text-[var(--color-pencil)]/60 italic">{plant.botanical_name}</span>
               </button>
             </li>
           ))}

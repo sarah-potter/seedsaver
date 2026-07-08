@@ -10,13 +10,13 @@ interface SketchButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement
 }
 
 const baseClasses =
-  "inline-flex h-12 items-center justify-center border-[3px] border-[#2d2d2d] px-6 text-lg font-body transition-all duration-100 disabled:opacity-50";
+  "inline-flex h-12 items-center justify-center border-[3px] border-[var(--color-gray-900)] px-6 text-lg font-body transition-all duration-100 disabled:opacity-50";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-white text-[#2d2d2d] shadow-[4px_4px_0px_0px_#2d2d2d] hover:bg-[#ff4d4d] hover:text-white hover:shadow-[2px_2px_0px_0px_#2d2d2d] hover:translate-x-[2px] hover:translate-y-[2px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px]",
+    "bg-[var(--color-paper)] text-[var(--color-gray-900)] shadow-[4px_4px_0px_0px_var(--color-gray-900)] hover:bg-[var(--color-primary-500)] hover:text-[var(--color-gray-50)] hover:shadow-[2px_2px_0px_0px_var(--color-gray-900)] hover:translate-x-[2px] hover:translate-y-[2px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px]",
   secondary:
-    "bg-[#e5e0d8] text-[#2d2d2d] shadow-[4px_4px_0px_0px_#2d2d2d] hover:bg-[#2d5da1] hover:text-white hover:shadow-[2px_2px_0px_0px_#2d2d2d] hover:translate-x-[2px] hover:translate-y-[2px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px]",
+    "bg-[var(--color-paper)] text-[var(--color-gray-900)] shadow-[4px_4px_0px_0px_var(--color-gray-900)] hover:bg-[var(--color-secondary-500)] hover:text-[var(--color-gray-900)] hover:shadow-[2px_2px_0px_0px_var(--color-gray-900)] hover:translate-x-[2px] hover:translate-y-[2px] active:shadow-none active:translate-x-[4px] active:translate-y-[4px]",
 };
 
 export function SketchButton({
